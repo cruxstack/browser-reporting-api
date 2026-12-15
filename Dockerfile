@@ -17,7 +17,7 @@ ARG VERSION=dev
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /out/server ./cmd/server
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 WORKDIR /app
 COPY --from=builder /out/server /app/server

@@ -1,47 +1,56 @@
 version: 2
 
-# Version updates wait until a release is 5 days old, so a broken or
-# compromised release is more likely to be caught before it is proposed.
-# Security updates aren't delayed.
+# One weekly PR per repo for all version updates; Dependabot refreshes it while
+# it stays open. Security fixes skip the cooldown and are grouped as well.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
+  - package-ecosystem: github-actions
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
     cooldown:
       default-days: 5
     groups:
-      github-actions:
+      github-actions-security:
+        applies-to: security-updates
         patterns: ["*"]
 
-  - package-ecosystem: "gomod"
-    directory: "/"
-    schedule:
-      interval: "weekly"
+  - package-ecosystem: gomod
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
     cooldown:
       default-days: 5
     groups:
-      go-modules:
+      gomod-security:
+        applies-to: security-updates
         patterns: ["*"]
 
-  # base images in the Dockerfile
-  - package-ecosystem: "docker"
-    directory: "/"
-    schedule:
-      interval: "weekly"
+  - package-ecosystem: docker
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
     cooldown:
       default-days: 5
     groups:
-      docker:
+      docker-security:
+        applies-to: security-updates
         patterns: ["*"]
 
-  # images in docker-compose.yml
-  - package-ecosystem: "docker-compose"
-    directory: "/"
-    schedule:
-      interval: "weekly"
+  - package-ecosystem: docker-compose
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
     cooldown:
       default-days: 5
     groups:
-      docker-compose:
+      docker-compose-security:
+        applies-to: security-updates
         patterns: ["*"]
